@@ -1,0 +1,19 @@
+{
+  "name": "Alpine-Autoscale-Service",
+  "deployment": "straight",
+  "roles": [
+    {
+      "name": "web",
+      "cardinality": 1,
+      "vm_template": 1,
+      "min_vms": 1,
+      "max_vms": 3,
+      "cooldown": 30,
+      "elasticity_policies": [
+        {"type": "CHANGE", "adjust": 1,  "expression": "CPU > 60", "period_number": 2, "period": 15, "cooldown": 30},
+        {"type": "CHANGE", "adjust": -1, "expression": "CPU < 20", "period_number": 2, "period": 15, "cooldown": 30}
+      ],
+      "scheduled_policies": []
+    }
+  ]
+}
